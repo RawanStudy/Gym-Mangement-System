@@ -9,7 +9,7 @@ namespace Gym__Mangement_System.Repositories.Classes
     public class MemberShipRepository : IMemberShipRepository
     {
         public readonly GymDbContext db;
-            public MemberShipRepository(GymDbContext _db) { _db = db; }
+            public MemberShipRepository(GymDbContext _db) { db = _db; }
        
        
         public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct = default)

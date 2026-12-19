@@ -14,7 +14,7 @@ namespace Gym__Mangement_System
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             //DI
-           // builder.Services.AddScoped<IPlanRepository, PlanRepositroy>();
+            builder.Services.AddScoped<IPlanRepository, PlanRepositroy>();
             builder .Services.AddKeyedScoped<IPlanRepository, PlanRepositroy>("Repo");
             builder.Services.AddDbContext<GymDbContext>(o =>
             {
