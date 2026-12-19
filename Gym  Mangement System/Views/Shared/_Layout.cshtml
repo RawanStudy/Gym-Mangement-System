@@ -33,8 +33,10 @@
         <nav>
             <div class="nav-group">
                 <div class="nav-label">Overview</div>
-                <!-- BACKEND: Home / Index -->
-                <a class="nav-link-r" href="index.html"><i class="bi bi-grid-1x2"></i> Dashboard</a>
+               
+                    <a class="nav-link-r" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-grid-1x2"></i> Dashboard
+                    </a>
             </div>
             <div class="nav-group">
                 <div class="nav-label">People</div>
@@ -45,8 +47,10 @@
             </div>
             <div class="nav-group">
                 <div class="nav-label">Gym</div>
-                <!-- BACKEND: Plan / Index -->
-                <a class="nav-link-r" href="plans.html"><i class="bi bi-tags"></i> Plans</a>
+                    <!-- BACKEND: Plan / Index -->
+                    <a class="nav-link-r" asp-controller="Plan" asp-action="Index">
+                        <i class="bi bi-tags"></i> Plans
+                    </a>
                 <!-- BACKEND: Membership / Index  -->
                 <a class="nav-link-r" href="#"><i class="bi bi-card-checklist"></i> Memberships</a>
                 <!-- BACKEND: Session / Index -->
