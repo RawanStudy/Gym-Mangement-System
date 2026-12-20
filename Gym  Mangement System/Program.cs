@@ -1,6 +1,8 @@
 using Gym__Mangement_System.Context;
 using Gym__Mangement_System.Repositories.Classes;
 using Gym__Mangement_System.Repositories.Interfaces;
+using Gym__Mangement_System.Services.Classes;
+using Gym__Mangement_System.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym__Mangement_System
@@ -14,13 +16,18 @@ namespace Gym__Mangement_System
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             //DI
+            
             builder.Services.AddScoped<IPlanRepository, PlanRepositroy>();
-            builder .Services.AddKeyedScoped<IPlanRepository, PlanRepositroy>("Repo");
+            //builder .Services.AddKeyedScoped<IPlanRepository, PlanRepositroy>("Repo");
+           
+            builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<IPlanServace, PlanServace>();
+
             builder.Services.AddDbContext<GymDbContext>(o =>
             {
                 o.UseSqlServer(builder.Configuration.GetConnectionString("defaultConnection"));
             });
-            builder.Services .AddScoped<IMemberShipRepository, MemberShipRepository>();
+
             var app = builder.Build();  
 
             // Configure the HTTP request pipeline.
