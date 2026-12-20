@@ -63,6 +63,27 @@ namespace Gym__Mangement_System.Services.Classes
  
         }
 
+        public async Task<bool> ToggleActivationAsync(int id, CancellationToken ct = default)
+        {
+
+            var Plans = await  _planRepository.GetByIdAsync(id, ct);
+            if (Plans is null )
+            {
+                return false;
+            }
+            var flag = await _MS.AnyAsync(x => x.PlanId == id && x.EndDate > DateTime.Now, ct);
+            if (flag)
+            {
+                return false;
+
+
+            }
+            Plans.IsActive = !Plans.IsActive;
+            Plans.UpdateAt= DateTime.Now;
+           return await _planRepository.UpdateAsync(ct)>0;
+            
+        }
+
         public async Task<bool> UpdatePlanAsync(int id, EditPlanViewModel ViewModel, CancellationToken ct = default)
         {
 
@@ -91,5 +112,6 @@ namespace Gym__Mangement_System.Services.Classes
             if(result > 0 ) return true;
             return false;
         }
+
     }
 }

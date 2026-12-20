@@ -18,10 +18,9 @@ public class PlanController : Controller
     {
         _planServace = planServace;
     }
-    //public PlanController([FromKeyedServices("Repo")] IPlanRepository planRepository)
-    //{
-    //    _planRepository= planRepository;
-    //}
+    
+
+
     [HttpGet]
     public async Task<IActionResult> Index(CancellationToken ct = default)
     {
@@ -66,5 +65,22 @@ public class PlanController : Controller
             ModelState.AddModelError(string.Empty, "Plan Failed To Updated!");
             return View(plan);
         }
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> ToggleStatus(int id, CancellationToken ct = default)
+    {
+        var result= await _planServace.ToggleActivationAsync(id,ct);
+        if(result)
+        {
+            TempData["SuccesMassage"] = "Plan  Status Changed!";
+        }
+        else
+        {
+            TempData["ErrorMessage"] = "Failed To change Plan Status";
+
+        }
+        return RedirectToAction(nameof(Index));
     }
 }
