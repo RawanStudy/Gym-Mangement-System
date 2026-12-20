@@ -2,7 +2,7 @@
 using Gym__Mangement_System.Repositories.Classes;
 using Gym__Mangement_System.Repositories.Interfaces;
 using Gym__Mangement_System.Services.Interfaces;
-using Gym__Mangement_System.ViewModel;
+using Gym__Mangement_System.ViewModel.Plans;
 
 namespace Gym__Mangement_System.Services.Classes
 {

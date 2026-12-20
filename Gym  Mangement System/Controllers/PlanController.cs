@@ -3,7 +3,7 @@ using Gym__Mangement_System.Entities;
 using Gym__Mangement_System.Repositories.Classes;
 using Gym__Mangement_System.Repositories.Interfaces;
 using Gym__Mangement_System.Services.Interfaces;
-using Gym__Mangement_System.ViewModel;
+using Gym__Mangement_System.ViewModel.Plans;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing.Matching;
 using Microsoft.EntityFrameworkCore;

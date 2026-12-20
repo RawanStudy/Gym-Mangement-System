@@ -1,6 +1,6 @@
 ﻿namespace Gym__Mangement_System.Entities
 {
-    public  abstract class Address
+    public   class Address
     {
         public string Country { get; set;  }
         public string City { get; set;  }

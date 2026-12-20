@@ -22,7 +22,8 @@ namespace Gym__Mangement_System
            
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
             builder.Services.AddScoped<IPlanServace, PlanServace>();
-
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<IMemberServace, MemberServace>();
             builder.Services.AddDbContext<GymDbContext>(o =>
             {
                 o.UseSqlServer(builder.Configuration.GetConnectionString("defaultConnection"));

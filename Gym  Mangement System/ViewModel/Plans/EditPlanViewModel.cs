@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Formatters;
 using System.ComponentModel.DataAnnotations;
 
-namespace Gym__Mangement_System.ViewModel
+namespace Gym__Mangement_System.ViewModel.Plans
 {
     public class EditPlanViewModel
     {
