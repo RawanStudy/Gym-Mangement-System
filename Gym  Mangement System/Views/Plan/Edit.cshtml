@@ -8,6 +8,8 @@
 @{
     ViewData["Title"] = "Edit Plan";
 }
+
+
 <div class="page-head">
     <div>
         <h1 class="page-title">Edit plan</h1>
@@ -16,6 +18,7 @@
 </div>
 
 <form asp-action="Edit" method="post" class="card-r form-card">
+    <input type="hidden" name="id" value="@Context.Request.RouteValues["id"]" />
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
     <div class="form-section">
         <div class="form-grid">

@@ -37,6 +37,8 @@ namespace Gym__Mangement_System.Controllers
                 Price   = p.Price,
 
             });
+
+
             return View(planViewModels);
         }
 
@@ -48,12 +50,15 @@ namespace Gym__Mangement_System.Controllers
            var Plans= await _planRepository.GetByIdAsync(id,ct);
             if(Plans is null ||!Plans .IsActive)
             {
+                TempData["ErrorMessage"] = "This plan can't be Updated";
                 return RedirectToAction(nameof(Index));
             }
          var flag = await  _MS .AnyAsync(x => x.PlanId == id&& x.EndDate > DateTime.Now,ct);
             if (flag)
             {
                 // ToDo: show Error Message  
+
+                TempData["ErrorMessage"] = "This plan can't be Updated"; 
                 return RedirectToAction(nameof(Index));
             }
             var PlanViewModel = new EditPlanViewModel()
@@ -75,11 +80,13 @@ namespace Gym__Mangement_System.Controllers
             var Plans = await _planRepository.GetByIdAsync(id, ct);
             if (Plans is null || !Plans.IsActive)
             {
+                TempData["ErrorMessage"] = "This plan can't be Updated";
                 return RedirectToAction(nameof(Index));
             }
             var flag = await _MS.AnyAsync(x => x.PlanId == id && x.EndDate > DateTime.Now, ct);
             if (flag)
             {
+                TempData["ErrorMessage"] = "This plan can't be Updated";
                 return RedirectToAction(nameof(Index));
             }
           Plans.Price=plan.Price;
@@ -88,12 +95,16 @@ namespace Gym__Mangement_System.Controllers
             Plans.UpdateAt=DateTime.Now;
 
           var result= await _planRepository.UpdateAsync(ct);
-            if(result>0)
+            if (result > 0)
             {
+                TempData["SuccesMassage"] = "This plan Updated Successfully";
                 return RedirectToAction(nameof(Index));
             }
-            ModelState.AddModelError(string.Empty, "Failed To Edit Plan!");
-            return View(plan);   
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Failed To Edit Plan!");
+                return View(plan);
+            }
         }
     }
 }
